@@ -1,0 +1,82 @@
+:root {
+  --pg-bg: var(--card);
+  --pg-text: #334155; /* slate-700 */
+  --pg-border: var(--border);
+  --pg-hover: #f1f5f9; /* slate-100 */
+  --pg-active-bg: #e0f2fe; /* sky-100 */
+  --pg-active-text: #0369a1; /* sky-700 */
+  --pg-disabled: #94a3b8; /* slate-400 */
+  --pg-radius: 999px; /* pill */
+  --pg-t: 0.18s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pg-text: #cbd5e1;
+    --pg-hover: #111827;
+    --pg-active-bg: #0b2a3c;
+    --pg-active-text: #7dd3fc;
+  }
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 10px;
+}
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 6px;
+  background: color-mix(in srgb, var(--pg-bg) 92%, transparent);
+  border: 1px solid var(--pg-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.pagination button {
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  border: 1px solid var(--pg-border);
+  border-radius: var(--pg-radius);
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--pg-t), color var(--pg-t),
+    border-color var(--pg-t), transform var(--pg-t), box-shadow var(--pg-t);
+  min-width: 40px;
+}
+
+.pagination button:hover {
+  background: var(--pg-hover);
+}
+
+.pagination button.active {
+  background: var(--pg-active-bg);
+  color: var(--pg-active-text);
+  border-color: color-mix(in srgb, var(--pg-active-bg) 60%, var(--pg-border));
+  font-weight: 600;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pg-active-bg) 50%, transparent);
+}
+
+.pagination button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pagination button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pg-active-bg) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination button {
+    transition: none;
+  }
+}
